@@ -72,7 +72,7 @@ async def stream_logs(run_id: str):
 
 # ---------- Static frontend ----------
 BASE_DIR = os.path.dirname(__file__)
-FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
+FRONTEND_DIR = os.path.join(BASE_DIR, "public")
 IMAGES_DIR = os.path.join(FRONTEND_DIR, "images")
 
 # Serve /images/*  -> frontend/images/*

@@ -38,7 +38,7 @@ def api_suite():
     return run_suite(return_json=True)
 
 # ---- STATIC FRONTEND ----
-FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "frontend")
+FRONTEND_DIR = os.path.join(os.path.dirname(os.path.dirname(__file__)), "public")
 
 @app.get("/")
 def index():
