@@ -1,8 +1,18 @@
-# Lightweight Authentication for LIN/CAN Probes
+# FrameAuth Lab
 
 [![Dashboard packaging](https://github.com/SyedTashfin/Lightweight-Authentication-for-LIN-CAN-Probes/actions/workflows/dashboard-packaging.yml/badge.svg)](https://github.com/SyedTashfin/Lightweight-Authentication-for-LIN-CAN-Probes/actions/workflows/dashboard-packaging.yml)
 
-Classic automotive buses (LIN/CAN) lack built-in message authentication, so any ECU on the bus can inject or replay frames. This research prototype implements and evaluates a lightweight message-authentication scheme for resource-constrained probes.
+**How can a resource-constrained automotive message carry authentication
+evidence within a small frame?**
+
+FrameAuth Lab is a historical civilian automotive research prototype exploring
+the trade-off between limited frame capacity and message-authentication
+strength. Its software-only, synthetic environment makes the engineering
+constraints observable without connecting to a vehicle or real ECU.
+
+[Existing architecture diagram](public/images/system_architecture.png) ·
+[Existing dashboard](https://lightweight-authentication-for-lin-nine.vercel.app/) (historical deployment) ·
+[Local packaging verification](#run-the-dashboard-locally)
 
 ## What it does
 
@@ -46,6 +56,15 @@ and re-run the packaging tests before merging.
 | `performance_analyzer.py` | Latency/throughput/security-cost measurement |
 | `server.py`, `api/index.py` | FastAPI backend for the dashboard |
 | `public/` | Static dashboard + generated charts |
+
+## Engineering trade-offs
+
+The compact authentication tag is intended to fit constrained frames, but its
+size sharply limits authentication strength. Software-only scenarios make the
+experiments repeatable without physical hardware; they cannot establish
+real-bus timing, ECU reliability, or safety. The dashboard is separate from the
+research logic: dependency and packaging checks confirm static delivery, not
+security effectiveness.
 
 ## Scope
 
